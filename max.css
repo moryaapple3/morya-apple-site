@@ -62,3 +62,11 @@ h1 em,h2 em{-webkit-text-fill-color:transparent}
  body{padding-bottom:96px}
 }
 
+
+/* fashion picks */
+.fashion-picks{margin-top:46px}
+.picks-sub{font-size:clamp(24px,3vw,34px);font-weight:400;margin:0 0 8px}
+.picks-disclosure{font-size:13px;opacity:.75;margin:0 0 20px;max-width:640px}
+.product-image.photo{padding:0!important;height:340px;background:#111!important;overflow:hidden}
+.product-image.photo>img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 45%;border-radius:inherit}
+@media(max-width:700px){.product-image.photo{height:260px}}
