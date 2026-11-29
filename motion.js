@@ -8,7 +8,7 @@ const bar=document.createElement('div');bar.className='progress';document.body.a
 // header avatar
 const portrait=$('.about-grid img');const av=document.createElement('img');av.className='hd-avatar';av.src=portrait.src;av.alt='';
 $('.wordmark').prepend(av);
-const fly=document.createElement('img');fly.src=portrait.src;fly.className='fly-portrait';document.body.appendChild(fly);
+const fly=document.createElement('img');fly.src=portrait.src;fly.className='fly-portrait';fly.alt='';fly.setAttribute('aria-hidden','true');document.body.appendChild(fly);
 // split headings into words
 $$('h2 .he,h2 .en,h1 .he,h1 .en').forEach(sp=>{
   const walk=n=>{[...n.childNodes].forEach(c=>{

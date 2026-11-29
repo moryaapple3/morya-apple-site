@@ -84,3 +84,11 @@ h1 em,h2 em{-webkit-text-fill-color:transparent}
 .product-image.photo.duo figure{margin:0;flex:1;min-width:0;position:relative;overflow:hidden}
 .product-image.photo.duo img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
 .product-image.photo.duo figcaption{position:absolute;inset-inline:8px;bottom:8px;text-align:center;font:600 11px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border-radius:999px;padding:4px 8px}
+/* accessibility */
+.beauty-note,.beauty-note *{color:#bdb4ac!important}
+input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent,#d9c4ef);outline-offset:4px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .ma-logo.pre{opacity:1!important}
+  .rv,.w,.brand-seal{opacity:1!important;transform:none!important;filter:none!important}
+}
