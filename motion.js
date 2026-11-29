@@ -82,11 +82,11 @@ document.querySelectorAll('.review-card,.service-card,.ba-card,.product-card,.wo
  const upd=()=>{let best=null,bt=-1e9;secs.forEach(([a,s])=>{const t=s.getBoundingClientRect().top;if(t<innerHeight*.45&&t>bt){bt=t;best=a}});
    if(best!==cur){cur=best;links.forEach(a=>a.classList.toggle('cur',a===cur));place(cur)}};
  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',()=>place(cur));setTimeout(upd,200);})();
-(()=>{const bar=document.querySelector('.ba-tabs');if(!bar)return;const pill=document.createElement('span');pill.className='seg-pill';bar.prepend(pill);
+document.querySelectorAll('.ba-tabs').forEach(bar=>{const pill=document.createElement('span');pill.className='seg-pill';bar.prepend(pill);
  const place=()=>{const b=bar.querySelector('button[aria-pressed=true]')||bar.querySelector('button');const r=b.getBoundingClientRect(),R=bar.getBoundingClientRect();
   pill.style.left=(r.left-R.left+bar.scrollLeft)+'px';pill.style.width=r.width+'px';
   if(bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'})};
  bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTimeout(place,0)));
- addEventListener('resize',place);setTimeout(place,100);new IntersectionObserver(es=>{if(es[0].isIntersecting)place()}).observe(bar);})();
+ addEventListener('resize',place);setTimeout(place,100);new IntersectionObserver(es=>{if(es[0].isIntersecting)place()}).observe(bar);});
 document.querySelectorAll('.code-chip').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.code)}catch(e){}
  const o=b.textContent;b.classList.add('copied');b.textContent=document.documentElement.lang==='en'?'Copied':'הועתק';setTimeout(()=>{b.textContent=o;b.classList.remove('copied')},1600)}));

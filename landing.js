@@ -4,14 +4,18 @@
   const input = controls.querySelector('input');
   const buttons = controls.querySelectorAll('[data-product-filter]');
   const cards = Array.from(document.querySelectorAll('[data-product-card]'));
+  const wraps = Array.from(document.querySelectorAll('[data-kind-wrap]'));
   const status = controls.querySelector('[data-product-status]');
-  let filter = 'all';
+  let filter = 'skincare';
   controls.hidden = false;
   const update = () => {
     const q = input.value.trim().toLocaleLowerCase();
+    const kind = filter === 'closet' ? 'closet' : 'skincare';
+    wraps.forEach((w) => { w.hidden = w.dataset.kindWrap !== kind; });
     let count = 0;
     cards.forEach((card) => {
-      const visible = (filter === 'all' || card.dataset.repeat === 'true') && card.dataset.search.toLocaleLowerCase().includes(q);
+      const cardKind = card.dataset.kind || 'skincare';
+      const visible = cardKind === kind && (filter !== 'repeat' || card.dataset.repeat === 'true') && (card.dataset.search || '').toLocaleLowerCase().includes(q);
       card.hidden = !visible;
       if (visible) count += 1;
     });

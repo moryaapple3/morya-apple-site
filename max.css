@@ -70,3 +70,17 @@ h1 em,h2 em{-webkit-text-fill-color:transparent}
 .product-image.photo{padding:0!important;height:340px;background:#111!important;overflow:hidden}
 .product-image.photo>img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 45%;border-radius:inherit}
 @media(max-width:700px){.product-image.photo{height:260px}}
+/* product tabs: same segmented island style as lips/lashes/brows */
+.product-controls{flex-direction:column;align-items:flex-start!important;gap:12px!important}
+.product-controls .prod-tabs{margin-bottom:0}
+.product-controls .prod-tabs button{min-height:0!important;border:0!important}
+.product-controls input{width:100%;max-width:380px}
+.fashion-picks{margin-top:0}
+.fashion-picks .picks-sub{display:none}
+[data-kind-wrap][hidden]{display:none!important}
+.product-image.photo{height:420px}
+@media(max-width:700px){.product-image.photo{height:240px}}
+.product-image.photo.duo{display:flex!important;gap:4px;align-items:stretch!important;place-items:stretch!important}
+.product-image.photo.duo figure{margin:0;flex:1;min-width:0;position:relative;overflow:hidden}
+.product-image.photo.duo img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
+.product-image.photo.duo figcaption{position:absolute;inset-inline:8px;bottom:8px;text-align:center;font:600 11px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border-radius:999px;padding:4px 8px}
