@@ -1,0 +1,3 @@
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const t=document.createElement('nav');t.className='tabbar';t.innerHTML='<a class="on" href="#beauty"><b>✦</b>ביוטי</a><a href="#before-after"><b>◐</b>עבודות</a><a href="#ai"><b>◎</b>AI</a><a href="#products"><b>♡</b>מוצרים</a><a href="https://calmark.io/p/eWF70"><b>◷</b>תור</a>';document.body.appendChild(t);
+const links=[...t.querySelectorAll('a[href^="#"]')];addEventListener('scroll',()=>{let cur=links[0];links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a});links.forEach(a=>a.classList.toggle('on',a===cur))},{passive:true});})();

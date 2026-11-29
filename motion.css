@@ -1,0 +1,132 @@
+/* clean, Apple-style motion */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,#b9a9f6,#ecd9c6)}
+html[dir=ltr] .progress{transform-origin:left}
+/* portrait docks into the header */
+.about-grid img{will-change:transform;transform-origin:center}
+.hd-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;opacity:0;transform:scale(.4);transition:opacity .35s var(--ease),transform .5s var(--ease);box-shadow:0 0 0 1.5px rgba(236,217,198,.8),0 0 18px rgba(236,217,198,.45);flex:0 0 auto}
+.hd-avatar.on{opacity:1;transform:scale(1)}
+.site-header{transition:height .4s var(--ease),padding .4s var(--ease),top .4s var(--ease),width .5s var(--ease)}
+.site-header.compact{height:52px!important}
+/* words rise out of blur */
+.w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.35em);transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease)}
+.words-in .w{opacity:1;filter:none;transform:none}
+/* hero card scales open on scroll */
+.landing-hero.split{will-change:transform}
+.landing-hero.split>img{will-change:transform}
+/* staggered reveal (replaces the plain one) */
+.rv{opacity:0;transform:translateY(28px) scale(.97);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+/* before/after: cards cascade when switching tabs */
+.ba-grid .ba-card.pop{animation:pop-in .6s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes pop-in{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* AI mark wipes in */
+.ai-mark{clip-path:inset(100% 0 0 0);transform:scale(.8);transition:clip-path 1.2s var(--ease),transform 1.2s var(--ease)}
+.ai-mark.in{clip-path:inset(0 0 0 0);transform:none}
+.brand-seal{opacity:0;transform:rotate(-25deg) scale(.85);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.brand-seal.in{opacity:.95;transform:none}
+/* tab bar: sliding indicator */
+.tabbar{position:fixed}
+.tabbar .pill{position:absolute;top:8px;bottom:8px;border-radius:20px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:left .5s var(--ease),width .5s var(--ease);z-index:-1}
+.tabbar a.on{background:transparent!important}
+.tabbar a{transition:color .3s,transform .3s var(--ease)}
+.tabbar a.on{transform:translateY(-2px)}
+.button,.nav-contact,.ba-tabs button,.ba-toggle,.tabbar a{transition:transform .25s var(--ease)}
+.button:active,.nav-contact:active,.ba-toggle:active,.tabbar a:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.w,.rv,.ai-mark,.brand-seal{opacity:1!important;filter:none!important;transform:none!important;clip-path:none!important}}
+
+.fly-portrait{position:fixed;left:0;top:0;z-index:90;border-radius:50%;object-fit:cover;pointer-events:none;opacity:0;box-shadow:0 0 0 1.5px rgba(236,217,198,.7),0 0 60px rgba(236,217,198,.4)}
+/* hover: grow a little + glass shine that follows the mouse */
+@media(hover:hover){
+.hv{transition:transform .45s var(--ease),box-shadow .45s var(--ease)!important}
+.hv::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+ background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),rgba(236,217,198,.08) 40%,transparent 65%);opacity:0;transition:opacity .35s}
+.hv:hover::after{opacity:1}
+.hv:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(236,217,198,.35),0 24px 70px -18px rgba(236,217,198,.35),0 0 40px -10px rgba(185,169,246,.35)!important}
+}
+
+/* island: world switcher with a sliding glass pill */
+.site-header .main-nav{position:relative;isolation:isolate}
+.nav-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;z-index:-1;opacity:0;
+ background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(236,217,198,.25);
+ transition:left .55s var(--ease),width .55s var(--ease),opacity .3s}
+.main-nav a{transition:color .3s}
+.main-nav a.cur{color:#fff}
+.main-nav a:hover{background:transparent!important}
+@media(max-width:700px){
+ .site-header .main-nav{display:flex!important;order:3;width:100%;justify-content:space-between;padding:3px;margin-top:2px;overflow-x:auto}
+ .site-header .main-nav a{font-size:12px;padding:5px 10px;color:#cfc9c4}
+ .tabbar{display:none!important}
+ body{padding-bottom:0!important}
+}
+/* reviews: stars like a review site */
+.reviews-score{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;font:600 26px/1 -apple-system,'DM Sans',sans-serif!important;-webkit-text-fill-color:initial!important;background:none!important;color:#f3e7dc!important}
+.reviews-score b{font-weight:600;color:#f3e7dc}
+.reviews-score small{font-size:13px!important;color:#b9b0aa!important;font-weight:400}
+.stars5{position:relative;display:inline-block;font-size:22px;letter-spacing:2px;line-height:1}
+.stars5 .s-bg{color:rgba(255,255,255,.18)}
+.stars5 .s-fg{position:absolute;inset:0;overflow:hidden;white-space:nowrap;color:#f2c879;text-shadow:0 0 12px rgba(242,200,121,.45);width:100%}
+html[dir=rtl] .stars5 .s-fg{right:0;left:auto}
+@media(max-width:700px){
+ .site-header,.site-header.compact{height:auto!important;flex-wrap:wrap;row-gap:6px;padding:8px 10px!important;border-radius:26px}
+ .site-header .wordmark{min-width:0;gap:6px}
+ .site-header .wordmark-text small{display:none}
+ .site-header .mark{font-size:28px}
+ .site-header .header-actions{gap:6px}
+ .site-header .lang-switch{padding:2px 6px}
+ .site-header .nav-contact{padding:6px 12px;font-size:12px}
+ .hd-avatar{width:28px;height:28px}
+}
+
+/* seal: the text ring makes a full turn around the face */
+.seal-anim{position:relative;width:150px;aspect-ratio:1;flex:0 0 auto;cursor:pointer}
+.seal-anim img{position:absolute;inset:0;width:100%;height:100%}
+.seal-anim .face{transition:transform .8s var(--ease),filter .8s var(--ease)}
+.seal-anim.spin .ring{animation:ringspin 1.8s cubic-bezier(.65,0,.35,1)}
+.seal-anim.spin .face{transform:scale(1.06);filter:drop-shadow(0 0 14px rgba(236,217,198,.55))}
+@keyframes ringspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(max-width:700px){.seal-anim{width:120px}}
+/* AI apple: wipe in, then a coin-flip; flips again on hover */
+.ai-landing-wrap{perspective:600px}
+.ai-mark{transform-style:preserve-3d}
+.ai-mark.spun{animation:coin 1.4s cubic-bezier(.65,0,.35,1)}
+.ai-mark.flip{animation:coin 1.2s cubic-bezier(.65,0,.35,1)}
+@keyframes coin{0%{transform:perspective(500px) rotateY(0)}50%{filter:drop-shadow(0 0 22px rgba(185,169,246,.9))}100%{transform:perspective(500px) rotateY(360deg)}}
+.ai-mark{filter:drop-shadow(0 0 10px rgba(185,169,246,.35));cursor:pointer}
+/* hover grow + glow on the lips/lashes/brows switch and in the island */
+@media(hover:hover){
+ .ba-tabs button,.main-nav a,.lang-switch button{transition:transform .35s var(--ease),box-shadow .35s var(--ease),color .3s!important}
+ .ba-tabs button:hover{transform:scale(1.08);box-shadow:0 0 0 1px rgba(236,217,198,.35),0 8px 24px -6px rgba(236,217,198,.45)}
+ .main-nav a:hover{transform:scale(1.08);color:#fff;text-shadow:0 0 12px rgba(236,217,198,.6)}
+ .site-header{transition:box-shadow .4s var(--ease),transform .4s var(--ease),height .4s var(--ease)}
+ .site-header:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(236,217,198,.3),0 20px 60px -20px rgba(236,217,198,.35)!important}
+ .nav-contact:hover{transform:scale(1.06)}
+}
+
+/* AI logo built live */
+.ai-build{width:96px;height:auto;display:block;margin:0 0 18px;color:#f4efe9;overflow:visible;cursor:pointer;transition:filter 1s}
+.ai-build.done{filter:drop-shadow(0 0 14px rgba(185,169,246,.6))}
+@media(max-width:700px){.ai-build{width:76px}}
+
+.ma-logo.pre{opacity:0}
+/* lips/lashes/brows switch: the light slides between choices like in the island */
+.ba-tabs{position:relative;isolation:isolate}
+.ba-tabs button,.ba-tabs button[aria-pressed=true]{background:transparent!important;box-shadow:none!important}
+.ba-tabs button[aria-pressed=true]{color:#141214!important}
+.seg-pill{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:9px;z-index:-1;
+ background:linear-gradient(135deg,#fff,var(--nude,#ecd9c6));box-shadow:0 4px 18px rgba(236,217,198,.45),inset 0 1px 0 rgba(255,255,255,.8);
+ transition:left .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
+/* same language as the island: rounded glass track, glass pill */
+.ba-tabs{border-radius:999px!important;padding:4px!important;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 60px -20px rgba(0,0,0,.7)!important}
+.ba-tabs button{border-radius:999px!important;color:#cfc9c4!important;padding:8px 18px!important}
+.ba-tabs button[aria-pressed=true]{color:#fff!important}
+.seg-pill{top:4px;bottom:4px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(236,217,198,.25)}
+/* code + tips: readable on the dark glass */
+.product-disclosure{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 22px!important;color:#e9e2dc!important;max-width:900px}
+.product-disclosure p{color:#e9e2dc!important;margin:0 0 10px}
+.product-disclosure p:last-child{margin:0}
+.product-disclosure strong{color:#f2c879!important}
+.code-chip{display:inline-flex;align-items:center;gap:6px;font:700 15px/1 'DM Sans',sans-serif;letter-spacing:.12em;color:#141012;background:linear-gradient(135deg,#fff,#f2c879);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 6px 22px -4px rgba(242,200,121,.6);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.code-chip::after{content:'⧉';font-size:13px;opacity:.6}
+.code-chip.copied::after{content:'✓';opacity:1}
+.code-chip:hover{transform:scale(1.07)}
