@@ -60,3 +60,13 @@ html.a11y-light,html.a11y-light body{background:#fff!important;background-image:
 html.a11y-light body::before,html.a11y-light body::after,html.a11y-light html::before{display:none!important}
 html.a11y-light header.site-header{background:#141218!important}
 html.a11y-light header.site-header>*{background-color:#141218!important}
+.consent-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:62;width:min(620px,calc(100vw - 24px));display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;color:#eee9f5;background:rgba(22,20,30,.88);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -20px rgba(0,0,0,.8);font:13px/1.55 'DM Sans','Assistant',sans-serif}
+.consent-bar p{margin:0;flex:1}.consent-bar a{text-decoration:underline}
+.consent-bar div{display:flex;gap:8px;flex-shrink:0}
+.consent-bar button{font:inherit;font-weight:600;padding:9px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:inherit;cursor:pointer;white-space:nowrap}
+.consent-bar button.primary{background:#eee9f5;color:#16141e;border-color:#eee9f5}
+.consent-bar button:focus-visible,.consent-bar a:focus-visible{outline:2px solid #d9c4ef;outline-offset:2px}
+html[lang=he] .consent-bar .en,html[lang=en] .consent-bar .he{display:none}
+@media(max-width:700px){.consent-bar{flex-direction:column;align-items:stretch;bottom:12px}.consent-bar div button{flex:1}}
+.legal-page h2{font-size:clamp(22px,2.6vw,30px);margin:40px 0 10px}.legal-page h3{font-size:18px;margin:26px 0 6px}.legal-page p,.legal-page li{max-width:780px;line-height:1.9;color:#d4d1d9}.legal-page ul{padding-inline-start:20px}.legal-page a{text-decoration:underline}
+.legal-page .consent-reset{margin-top:8px;font:inherit;font-weight:600;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:none;color:inherit;cursor:pointer}
